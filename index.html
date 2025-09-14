@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minky — Landing</title>
+
+  <!-- Futuristic font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#000;
+      --accent:#ffffff;
+      --muted: rgba(255,255,255,0.65);
+      --glow: 0 6px 32px rgba(255,255,255,0.12);
+      --btn-radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Orbitron", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background: radial-gradient(ellipse at center, rgba(12,12,12,1) 0%, rgba(0,0,0,1) 70%);
+      color: var(--accent);
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:28px 18px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:780px;
+      text-align:center;
+      position:relative;
+      padding-top:20px;
+    }
+
+    canvas#stars{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .card{
+      position:relative;
+      z-index:2;
+      padding:28px 20px;
+    }
+
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .server-name{
+      font-size:48px;
+      line-height:1;
+      color:var(--accent);
+      text-shadow: 0 0 18px rgba(255,255,255,0.12);
+      margin:0;
+    }
+    .toggle{
+      width:70px;
+      height:40px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:40px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:flex-start;
+      padding:6px;
+      box-shadow: var(--glow);
+      border:1px solid rgba(255,255,255,0.06);
+      cursor:pointer;
+    }
+    .toggle .knob{
+      width:32px;
+      height:32px;
+      background:white;
+      border-radius:50%;
+      transform:translateX(0);
+      transition:transform .18s ease;
+      box-shadow:0 4px 12px rgba(0,0,0,0.4);
+    }
+    .toggle[data-on="true"]{ justify-content:flex-end; }
+
+    .notice {
+      margin-top:12px;
+      font-size:18px;
+      color:var(--muted);
+      text-shadow: 0 0 24px rgba(255,255,255,0.03);
+      max-width:860px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    .section-title{
+      margin-top:44px;
+      font-size:36px;
+      color:var(--accent);
+      text-shadow: 0 0 28px rgba(255,255,255,0.16);
+      letter-spacing:1px;
+    }
+
+    .buttons {
+      display:flex;
+      gap:18px;
+      justify-content:center;
+      margin-top:22px;
+      flex-wrap:wrap;
+    }
+
+    .btn {
+      display:inline-block;
+      min-width:150px;
+      padding:18px 28px;
+      border-radius:var(--btn-radius);
+      background: linear-gradient(180deg, #ffffff 6%, #f3f3f3 100%);
+      color:#000;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      transition: transform .12s ease, box-shadow .12s ease;
+      font-size:18px;
+      letter-spacing:0.6px;
+    }
+    .btn:hover{ transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,0.6); }
+
+    .btn.ghost{
+      background: white;
+      opacity:0.95;
+    }
+
+    .btn.large {
+      min-width:260px;
+      border-radius:22px;
+      font-size:20px;
+      padding:18px 36px;
+    }
+
+    footer{
+      margin-top:36px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    @media (max-width:520px){
+      .server-name{ font-size:42px }
+      .section-title{ font-size:30px }
+      .btn{ min-width:100%; padding:16px; border-radius:14px; }
+      .buttons{ gap:12px }
+      .top{ gap:8px }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <div class="wrap card" role="main">
+    <div class="top">
+      <h1 id="serverName" class="server-name">Minky</h1>
+
+      <div class="toggle" id="themeToggle" role="switch" aria-checked="false" data-on="false" title="Toggle (decorative)">
+        <div class="knob"></div>
+      </div>
+    </div>
+
+    <p class="notice">The site is temporarily down. We're working on it — stay in our Discord for updates.</p>
+
+    <div style="margin-top:26px;">
+      <a class="btn large" href="https://discord.com/" target="_blank" rel="noopener noreferrer">Join Discord</a>
+    </div>
+
+    <h2 class="section-title">Also here are the sites if you need it:</h2>
+
+    <h3 class="section-title" style="margin-top:28px; font-size:34px;">Generators</h3>
+    <nav class="buttons" aria-label="Generators links">
+      <!-- Populated with the links you provided -->
+      <a class="btn ghost" href="https://shockify.st/?code=NjQ4MzA5MjEzMjU5MDM4NjU4MA==" id="link1" target="_blank" rel="noopener noreferrer">Injuries</a>
+      <a class="btn ghost" href="https://immortal.st/?code=NjQ4MzA5MjEzMjU5MDM4NjU4MA==" id="link2" target="_blank" rel="noopener noreferrer">Immortal</a>
+      <a class="btn ghost" href="https://app.beamers.si/u/Hunters" id="link3" style="min-width:260px; margin-top:12px;" target="_blank" rel="noopener noreferrer">Beamers</a>
+    </nav>
+
+    <h3 class="section-title" style="margin-top:36px; font-size:34px;">AutoHar</h3>
+    <div class="buttons" style="margin-top:18px;">
+      <a class="btn" href="#" id="autohar" target="_blank" rel="noopener noreferrer">AutoHar</a>
+    </div>
+
+    <h3 class="section-title" style="margin-top:36px; font-size:34px;">Tools</h3>
+    <div class="buttons" style="margin-top:18px;">
+      <a class="btn large" href="#" id="tool1" target="_blank" rel="noopener noreferrer">Cookie Refresher</a>
+    </div>
+
+    <footer>
+      <div>Tip: edit <code>index.html</code> and replace any hrefs or labels you want changed.</div>
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const n = params.get('name');
+      if(n && n.trim().length) document.getElementById('serverName').textContent = decodeURIComponent(n);
+    })();
+
+    (function(){
+      const t = document.getElementById('themeToggle');
+      t.addEventListener('click', ()=>{
+        const on = t.getAttribute('data-on') === 'true';
+        t.setAttribute('data-on', (!on).toString());
+        t.setAttribute('aria-checked', (!on).toString());
+      });
+    })();
+
+    (function(){
+      const canvas = document.getElementById('stars');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = innerWidth;
+      let h = canvas.height = innerHeight;
+      window.addEventListener('resize', ()=>{
+        w = canvas.width = innerWidth;
+        h = canvas.height = innerHeight;
+      });
+      const stars = [];
+      const STAR_COUNT = Math.round((w*h) / 12000);
+      function rand(min, max){ return Math.random()*(max-min)+min; }
+      for(let i=0;i<STAR_COUNT;i++){
+        stars.push({ x: rand(0,w), y: rand(0,h), r: rand(0.4,2.2), a: rand(0.1,0.95), vx: rand(-0.05,0.05), vy: rand(-0.02,0.02) });
+      }
+      function step(){
+        ctx.clearRect(0,0,w,h);
+        for(const s of stars){
+          s.x += s.vx; s.y += s.vy;
+          if(s.x < -10) s.x = w+10;
+          if(s.x > w+10) s.x = -10;
+          if(s.y < -10) s.y = h+10;
+          if(s.y > h+10) s.y = -10;
+          ctx.beginPath();
+          ctx.fillStyle = "rgba(255,255,255,"+ (s.a*0.9) +")";
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+          ctx.fill();
+        }
+        requestAnimationFrame(step);
+      }
+      step();
+    })();
+  </script>
+</body>
+</html>
